@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idoko Uyojo-Uliejuojo Isaac | INS205 Assessment</title>
+
+    <!-- styles -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+        color: #222;
+        background: #f4f7fb;
+      }
+
+      main {
+        width: min(90%, 900px);
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      h1 {
+        margin: 0 0 30px;
+        padding: 24px;
+        color: #ffffff;
+        text-align: center;
+        background:#1f4f8f;
+        border: 1px solid #dde5f0;
+        border-radius: 12px;
+      }
+
+      section {
+        margin-bottom: 24px;
+        padding: 24px;
+        background: #ffffff;
+        border: 1px solid #dde5f0;
+        border-radius: 12px;
+      }
+
+      h2 {
+        margin-top: 0;
+        color: #1f4f8f;
+      }
+
+
+      .email-button {
+        display: inline-block;
+        padding: 12px 20px;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+      }
+
+      .email-button:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Idoko Uyojo-Uliejuojo Isaac | INS205 Assessment</h1>
+
+      <!-- about me -->
+      <section>
+        <h2>About Me</h2>
+        <p>
+          My name is Idoko Uyojo-Uliejuojo Isaac, UJ/2024/NS/0079, a 200 level Computer Science
+          student at the University of Jos. This new static page was built by me for deployment on the web as part of my INS205 assessment. It is a simple HTML and CSS page that demonstrates my understanding of basic web development concepts.
+        </p>
+      </section>
+
+      <!-- about this page -->
+      <section>
+        <h2>About This Page</h2>
+        <p>
+          This page is a simple static web application created with HTML and CSS. It relates to INS 205, a course that focuses on web development and design. <br> <br> The page also contains my student information and a working email link. 
+        </p>
+      </section>
+
+      <!-- contact -->
+      <section>
+        <h2>Contact</h2>
+        <p>
+          You can contact me through my University of Jos email address by clicking the button below.
+        </p>
+
+        <a
+          id="send-btn"
+          class="email-button"
+          href="mailto:2024ns0079@unijos.edu.ng"
+        >
+          Send Email
+        </a>
+      </section>
+    </main>
+
+    <script>
+      /* -------------------------------------------------------
+           Matric-number -> button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+      const matric = "UJ/2024/NS/0079"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+      /* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */
+
+      function hashString(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+        }
+        return hash;
+      }
+
+      // Normalise input
+      const normalised = matric.trim().toUpperCase();
+
+      // Map the hash to a hue value between 0 and 359 degrees
+      const hue = hashString(normalised) % 360;
+
+      // Build an HSL colour: fixed saturation & lightness, varying hue
+      const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+      // Apply the colour to the Send Email button
+      document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+  </body>
+</html>
